@@ -1,0 +1,43 @@
+import math 
+ 
+x = int(input("number_of_red: ")) 
+y = int(input("number_of_blue: ")) 
+z = int(input("number_of_yellow: ")) 
+ 
+n = x + y + z 
+ 
+def C(a, b): 
+    if a < b: 
+        return 0 
+    return math.factorial(a) // ( 
+        math.factorial(b) * math.factorial(a - b) 
+    ) 
+ 
+total = C(n, 3) 
+ 
+# Probabilities 
+p1 = C(x, 3) / total 
+p2 = C(y, 3) / total 
+p3 = C(z, 3) / total 
+ 
+p4 = C(x, 2) * C(y, 1) / total 
+p5 = C(x, 2) * C(z, 1) / total 
+ 
+p6 = C(y, 2) * C(x, 1) / total 
+p7 = C(y, 2) * C(z, 1) / total 
+ 
+p8 = C(z, 2) * C(x, 1) / total 
+p9 = C(z, 2) * C(y, 1) / total 
+ 
+p10 = (x * y * z) / total 
+ 
+print("RRR:", p1) 
+print("BBB:", p2) 
+print("YYY:", p3) 
+print("RRB:", p4) 
+print("RRY:", p5) 
+print("BBR:", p6) 
+print("BBY:", p7) 
+print("YYR:", p8) 
+print("YYB:", p9) 
+print("RBY:", p10)
