@@ -1,0 +1,30 @@
+
+import math
+
+def C(a, b):
+    if a < b:
+        return 0
+
+    return math.factorial(a) // (
+        math.factorial(b) * math.factorial(a - b)
+    )
+
+n = int(input("Number of balls of each color: "))
+
+if n < 2:
+    print("At least 2 balls of each color are required.")
+
+else:
+    total = C(4 * n, 2)
+
+    same_color = 4 * C(n, 2)
+
+    probability = same_color / total
+
+    print("Probability:", probability * 100, "%")
+
+    if 1 <= probability * 100 <= 2:
+        print("Probability is between 1% and 2%.")
+
+    else:
+        print("Probability is NOT between 1% and 2%.")
